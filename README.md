@@ -146,6 +146,12 @@ every missing one.
   coding agent and `install-claude-desktop` for the
   [Claude desktop app](https://claude.com/download)
   ([claude-code plugin](plugins/claude-code/README.md))
+- `install-cloudflare-warp`:
+  [Cloudflare WARP](https://developers.cloudflare.com/warp-client/) VPN and
+  Zero Trust client, with the `warp-cli` command. It installs from a package,
+  so Homebrew asks for your password. `uninstall-cloudflare-warp` leaves the
+  device registration and settings in place; to remove the registration, run
+  `warp-cli registration delete` first.
 - `install-cmux`: [cmux](https://www.cmux.dev/) native macOS terminal for AI
   agents
 - `install-code`: [VS Code](https://code.visualstudio.com/) editor
