@@ -70,6 +70,14 @@ export ZSH_DISABLE_YOU_SHOULD_USE=1
 source "${ZDOTFILES_DIR:-$HOME/.zdotfiles}/zshrc.sh"
 ```
 
+### Shell Defaults
+
+zdotfiles keeps 10,000 history entries, shares them between open shells, and
+skips consecutive duplicates and commands that start with a space. Completion
+matches lowercase input against uppercase names. To change any of these, set
+it in `~/.zshrc` after the `source` line. A larger history slows startup,
+because each shell loads the whole file.
+
 ### Starship
 
 - `update-starship`: update Starship and reload the shell.

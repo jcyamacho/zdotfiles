@@ -13,8 +13,9 @@ Prioritize a secure, fast shell startup and minimal diffs.
 4. `_brew.zsh`: Homebrew discovery, bootstrap install, `site-functions` on
    `$fpath`, and updater
 5. `_starship.zsh`: prompt bootstrap, configuration, and updater
-6. `compinit`
-7. Antidote: builds `.zsh_plugins.zsh` from `.zsh_plugins.txt` and sources it
+6. History size and options
+7. `compinit` and the completion matching style
+8. Antidote: builds `.zsh_plugins.zsh` from `.zsh_plugins.txt` and sources it
 
 Put code in a root-level `_<name>.zsh` file only when it is not optional or
 must run before Antidote, for example to reach `$fpath` before `compinit`.

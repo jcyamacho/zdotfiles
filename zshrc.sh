@@ -62,6 +62,14 @@ builtin source "$ZDOTFILES_DIR/_brew.zsh"
 builtin source "$ZDOTFILES_DIR/_starship.zsh"
 # STARSHIP end
 
+# HISTORY
+# macOS defaults to 1000 saved commands, written only when a shell exits.
+# Each shell loads the whole file at startup, about 1.4 ms per 1000 entries.
+HISTSIZE=10000
+SAVEHIST=10000
+builtin setopt share_history hist_ignore_dups hist_ignore_space
+# HISTORY end
+
 # COMPLETIONS
 # compinit runs before antidote sources the plugins: plugins call compdef, and
 # fzf-tab has to load after completion is initialized.
@@ -93,6 +101,9 @@ fi
 
 [[ "${_zdotfiles_zcompdump}.zwc" -nt "$_zdotfiles_zcompdump" ]] ||
   builtin zcompile "$_zdotfiles_zcompdump" 2>/dev/null
+
+# Lowercase input also matches uppercase, so `cd doc` completes Documents.
+builtin zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 # COMPLETIONS end
 
 # ANTIDOTE
@@ -111,8 +122,9 @@ autoload -Uz antidote
 # Set the root name of the plugins files (.txt and .zsh) antidote will use.
 typeset zsh_plugins="${ZDOTFILES_DIR}/.zsh_plugins"
 
-# Generate a new static file whenever .zsh_plugins.txt is updated.
-if [[ ! "${zsh_plugins}.zsh" -nt "${zsh_plugins}.txt" ]]; then
+# Generate a new static file whenever .zsh_plugins.txt is updated, or when the
+# plugin clones it sources are gone: antidote bundle clones them again.
+if [[ ! "${zsh_plugins}.zsh" -nt "${zsh_plugins}.txt" || ! -d "$ANTIDOTE_HOME" ]]; then
   info "Generating static plugins file..."
   typeset _zsh_plugins_tmp
   _zsh_plugins_tmp="$(command mktemp "${zsh_plugins}.zsh.XXXXXX")" || return
@@ -131,6 +143,10 @@ fi
 # Compile the static plugins file for faster sourcing.
 [[ "${zsh_plugins}.zsh.zwc" -nt "${zsh_plugins}.zsh" ]] ||
   builtin zcompile "${zsh_plugins}.zsh" 2>/dev/null
+
+# zsh-autosuggestions otherwise wraps every widget again before each prompt.
+# It loads last, so wrapping once at the first prompt covers every plugin.
+ZSH_AUTOSUGGEST_MANUAL_REBIND=1
 
 # Source your static plugins file.
 builtin source "${zsh_plugins}.zsh"
