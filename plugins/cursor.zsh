@@ -1,19 +1,20 @@
 # Cursor (IDE and terminal agent): https://www.cursor.com/
 
-if [[ -d "$HOMEBREW_PREFIX/Caskroom/cursor" ]]; then
+# Homebrew ships Cursor as the grok-build-app cask.
+if [[ -d "$HOMEBREW_PREFIX/Caskroom/grok-build-app" ]]; then
   cr() {
     command cursor --classic "${@:-$PWD}"
   }
 
   uninstall-cursor() {
     info "Uninstalling cursor..."
-    command brew uninstall --cask cursor || return
+    command brew uninstall --cask grok-build-app || return
     reload
   }
 else
   install-cursor() {
     info "Installing cursor..."
-    command brew install --no-ask --cask --adopt cursor || return
+    command brew install --no-ask --cask --adopt grok-build-app || return
     reload
   }
 fi
