@@ -10,7 +10,7 @@ if [[ -d "$HOMEBREW_PREFIX/Caskroom/chatgpt" ]]; then
     fi
 
     info "Uninstalling chatgpt..."
-    command brew uninstall "${zap[@]}" --cask chatgpt || return
+    command brew uninstall "${zap[@]}" --cask --force chatgpt || return
 
     # A plain uninstall leaves the caches the app downloaded.
     command rm -rf -- "$HOME/Library/Caches"/{Codex,com.openai.codex,com.openai.sky.CUAService}
@@ -54,7 +54,7 @@ if [[ -d "$HOMEBREW_PREFIX/Caskroom/codex" ]]; then
 
   uninstall-codex() {
     info "Uninstalling codex..."
-    command brew uninstall --cask codex || return
+    command brew uninstall --cask --force codex || return
 
     if confirm "Delete Codex data in $CODEX_HOME, which the ChatGPT desktop app also uses?" no; then
       command rm -rf -- "$CODEX_HOME"

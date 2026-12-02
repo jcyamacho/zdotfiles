@@ -7,7 +7,7 @@ if [[ -d "$HOMEBREW_PREFIX/Caskroom/visual-studio-code" ]]; then
 
   uninstall-code() {
     info "Uninstalling visual studio code..."
-    command brew uninstall --cask visual-studio-code || return
+    command brew uninstall --cask --force visual-studio-code || return
     command rm -rf -- "$HOME/Library/Caches/com.microsoft.VSCode" \
       "$HOME/Library/Caches/com.microsoft.VSCode.ShipIt"
 

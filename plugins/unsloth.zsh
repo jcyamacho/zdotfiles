@@ -11,7 +11,7 @@ if [[ -d "$HOMEBREW_PREFIX/Caskroom/unsloth" ]]; then
     fi
 
     info "Uninstalling unsloth..."
-    command brew uninstall "${zap[@]}" --cask unsloth || return
+    command brew uninstall "${zap[@]}" --cask --force unsloth || return
 
     # A plain uninstall leaves the backend the app downloaded, and neither path
     # removes the runtimes or the CLI link the backend installer adds.

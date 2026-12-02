@@ -2,7 +2,7 @@
 if [[ -d "$HOMEBREW_PREFIX/Caskroom/cmux" ]]; then
   uninstall-cmux() {
     info "Uninstalling cmux..."
-    command brew uninstall --cask cmux || return
+    command brew uninstall --cask --force cmux || return
     reload
   }
 else

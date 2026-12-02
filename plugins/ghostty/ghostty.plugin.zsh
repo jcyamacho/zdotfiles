@@ -53,7 +53,7 @@ if [[ -d "$HOMEBREW_PREFIX/Caskroom/ghostty" ]]; then
 
   uninstall-ghostty() {
     info "Uninstalling ghostty..."
-    command brew uninstall --cask ghostty || return
+    command brew uninstall --cask --force ghostty || return
 
     if confirm "Delete Ghostty config in $_ghostty_config_dir?" no; then
       command rm -rf -- "$_ghostty_config_dir"

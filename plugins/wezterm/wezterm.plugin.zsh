@@ -17,7 +17,7 @@ if [[ -d "$HOMEBREW_PREFIX/Caskroom/wezterm" ]]; then
 
   uninstall-wezterm() {
     info "Uninstalling wezterm..."
-    command brew uninstall --cask wezterm || return
+    command brew uninstall --cask --force wezterm || return
 
     # WezTerm exports the file it loaded, such as ~/.wezterm.lua, so only a
     # directory named wezterm is safe to delete as a whole.

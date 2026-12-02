@@ -8,7 +8,7 @@ if [[ -d "$HOMEBREW_PREFIX/Caskroom/cloudflare-warp" ]]; then
     local bundle_id="com.cloudflare.1dot1dot1dot1.macos"
 
     info "Uninstalling Cloudflare WARP..."
-    command brew uninstall --cask cloudflare-warp || return
+    command brew uninstall --cask --force cloudflare-warp || return
     command rm -rf -- "$HOME/Library/Caches/$bundle_id" \
       "$HOME/Library/Caches/com.plausiblelabs.crashreporter.data/$bundle_id"
     reload

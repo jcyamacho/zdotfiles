@@ -205,6 +205,10 @@ Choose the ownership model first:
   export `HOMEBREW_NO_ASK`, so manual commands keep Homebrew's confirmation.
 - Pass `--adopt` to scripted `brew install --cask` calls, so they take over an
   app or font installed outside Homebrew instead of failing.
+- Pass `--force` to scripted `brew uninstall --cask` calls, so they also remove
+  a cask that an interrupted Homebrew run left half installed or half removed,
+  instead of failing. Do not pass it for formulae, where it means deleting
+  every installed version.
 - Utility-only plugins (aliases or helper functions, no managed binary) may
   omit lifecycle functions.
 
@@ -214,8 +218,8 @@ Use these templates for branch structure and lifecycle ownership. Replace the
 placeholders and add only the configuration the tool requires.
 
 Brew-managed (for a cask, guard on
-`[[ -d "$HOMEBREW_PREFIX/Caskroom/tool" ]]` and install with
-`--cask --adopt`):
+`[[ -d "$HOMEBREW_PREFIX/Caskroom/tool" ]]`, install with
+`--cask --adopt`, and uninstall with `--cask --force`):
 
 ```zsh
 if exists tool; then

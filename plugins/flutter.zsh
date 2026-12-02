@@ -3,7 +3,7 @@
 if [[ -d "$HOMEBREW_PREFIX/Caskroom/flutter" ]]; then
   uninstall-flutter() {
     info "Uninstalling flutter..."
-    command brew uninstall --cask flutter || return
+    command brew uninstall --cask --force flutter || return
     command rm -rf -- "${PUB_CACHE:-$HOME/.pub-cache}"
     reload
   }

@@ -17,7 +17,7 @@ if [[ -d "$HOMEBREW_PREFIX/Caskroom/zed" ]]; then
 
   uninstall-zed() {
     info "Uninstalling zed..."
-    command brew uninstall --cask zed || return
+    command brew uninstall --cask --force zed || return
     command rm -rf -- "$HOME/Library/Caches/Zed" "$HOME/Library/Caches/dev.zed.Zed"
 
     local -a data_dirs=("$HOME/.config/zed" "$HOME/Library/Application Support/Zed")

@@ -2,7 +2,7 @@
 if [[ -d "$HOMEBREW_PREFIX/Caskroom/antigravity" ]]; then
   uninstall-antigravity() {
     info "Uninstalling antigravity..."
-    command brew uninstall --cask antigravity || return
+    command brew uninstall --cask --force antigravity || return
     reload
   }
 else
@@ -16,7 +16,7 @@ fi
 if [[ -d "$HOMEBREW_PREFIX/Caskroom/antigravity-cli" ]]; then
   uninstall-antigravity-cli() {
     info "Uninstalling antigravity CLI..."
-    command brew uninstall --cask antigravity-cli || return
+    command brew uninstall --cask --force antigravity-cli || return
 
     local config_dir="$HOME/.gemini/antigravity-cli"
     if confirm "Delete Antigravity CLI settings and data in $config_dir?" no; then

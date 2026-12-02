@@ -2,7 +2,7 @@
 if [[ -d "$HOMEBREW_PREFIX/Caskroom/github-copilot-app" ]]; then
   uninstall-copilot() {
     info "Uninstalling copilot..."
-    command brew uninstall --cask github-copilot-app || return
+    command brew uninstall --cask --force github-copilot-app || return
     reload
   }
 else
@@ -22,7 +22,7 @@ if [[ -d "$HOMEBREW_PREFIX/Caskroom/copilot-cli" ]]; then
 
   uninstall-copilot-cli() {
     info "Uninstalling copilot..."
-    command brew uninstall --cask copilot-cli || return
+    command brew uninstall --cask --force copilot-cli || return
 
     if confirm "Delete Copilot CLI data in $_copilot_home?" no; then
       command rm -rf -- "$_copilot_home"

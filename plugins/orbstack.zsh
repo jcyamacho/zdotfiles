@@ -26,7 +26,7 @@ if [[ -d "$HOMEBREW_PREFIX/Caskroom/orbstack" ]]; then
     fi
 
     info "Uninstalling orbstack..."
-    command brew uninstall "${zap[@]}" --cask orbstack || return
+    command brew uninstall "${zap[@]}" --cask --force orbstack || return
     reload
   }
 else

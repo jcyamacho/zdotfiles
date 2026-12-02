@@ -26,7 +26,7 @@ if [[ -d "$HOMEBREW_PREFIX/Caskroom/claude" ]]; then
     fi
 
     info "Uninstalling claude desktop..."
-    command brew uninstall "${zap[@]}" --cask claude || return
+    command brew uninstall "${zap[@]}" --cask --force claude || return
 
     # A plain uninstall leaves the Claude Code builds, VM image, and caches the
     # app downloaded.

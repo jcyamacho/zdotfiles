@@ -12,7 +12,7 @@ if [[ -d "$HOMEBREW_PREFIX/Caskroom/t3-code" ]]; then
     fi
 
     info "Uninstalling T3 Code..."
-    command brew uninstall "${zap[@]}" --cask t3-code || return
+    command brew uninstall "${zap[@]}" --cask --force t3-code || return
 
     # Even --zap leaves the CLI shim, downloaded tools, and updater caches.
     command rm -rf -- "$t3_home"/{bin,caches,tools} \

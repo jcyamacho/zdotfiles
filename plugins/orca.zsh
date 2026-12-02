@@ -4,7 +4,7 @@ if [[ -d "$HOMEBREW_PREFIX/Caskroom/orca" ]]; then
 
   uninstall-orca() {
     info "Uninstalling Orca..."
-    command brew uninstall --cask stablyai/orca/orca || return
+    command brew uninstall --cask --force stablyai/orca/orca || return
     command rm -rf -- "$HOME/Library/Caches/com.stablyai.orca" \
       "$HOME/Library/Caches/com.stablyai.orca.ShipIt"
 

@@ -8,7 +8,7 @@ if [[ -d "$HOMEBREW_PREFIX/Caskroom/grok-build-app" ]]; then
 
   uninstall-cursor() {
     info "Uninstalling cursor..."
-    command brew uninstall --cask grok-build-app || return
+    command brew uninstall --cask --force grok-build-app || return
     reload
   }
 else

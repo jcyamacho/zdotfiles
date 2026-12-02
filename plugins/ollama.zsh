@@ -21,7 +21,7 @@ if [[ -d "$HOMEBREW_PREFIX/Caskroom/ollama-app" ]]; then
 
   uninstall-ollama() {
     info "Uninstalling ollama..."
-    command brew uninstall --cask ollama-app || return
+    command brew uninstall --cask --force ollama-app || return
     command rm -rf -- "$HOME/Library/Caches/ollama" \
       "$HOME/Library/Caches/com.electron.ollama" \
       "$HOME/Library/Caches/com.electron.ollama.ShipIt"
