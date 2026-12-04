@@ -1,6 +1,8 @@
 # T3 Code (desktop GUI for coding agents): https://t3.codes/
 if [[ -d "$HOMEBREW_PREFIX/Caskroom/t3-code" ]]; then
   export T3CODE_TELEMETRY_ENABLED=false
+  path=("$HOME/.t3/bin" "${path[@]}")
+  cache-completion t3 --completions zsh
 
   uninstall-t3-code() {
     local t3_home="$HOME/.t3"
