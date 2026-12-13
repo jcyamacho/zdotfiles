@@ -4,6 +4,8 @@ $ZDOTFILES_DIR/plugins/dotenv.zsh
 
 $ZDOTFILES_DIR/plugins/worktrunk
 
+$ZDOTFILES_DIR/plugins/soto.zsh
+
 $ZDOTFILES_DIR/plugins/carapace.zsh
 
 $ZDOTFILES_DIR/plugins/github-cli
