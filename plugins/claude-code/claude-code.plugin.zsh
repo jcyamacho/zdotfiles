@@ -73,6 +73,11 @@ if [[ -x "$HOME/.local/bin/claude" ]]; then
     save-file-to-gist "$_claude_home/settings.json" "claude-code-settings"
   }
 
+  claude-commit() {
+    _git_commit_with_generated_message env MAX_THINKING_TOKENS=0 claude -p \
+      --safe-mode --tools "" --no-session-persistence --model haiku
+  }
+
   _update_claude_code() {
     info "Updating claude code..."
     command claude update
