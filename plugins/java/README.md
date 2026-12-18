@@ -77,9 +77,9 @@ commands never install a JDK.
 | Maven | Newest `3.x.y` release listed at <https://downloads.apache.org/maven/maven-3/> | SHA-512 | `$CUSTOM_TOOLS_DIR/.java/maven` |
 | Gradle | `version` field of <https://services.gradle.org/versions/current> | SHA-256 | `$CUSTOM_TOOLS_DIR/.java/gradle` |
 
-`CUSTOM_TOOLS_DIR` defaults to `~/.local/bin` (see
-[Customizing](../../README.md#customizing)). The plugin prepends each tool's
-`bin` directory to `PATH`.
+`CUSTOM_TOOLS_DIR` defaults to `~/.local/bin`. To change it, set it in
+`~/.zshrc` before the line that sources the dotfiles. The plugin prepends each
+tool's `bin` directory to `PATH`.
 
 The install and update commands download the archive and its published
 checksum over HTTPS and stop if they do not match. They then run
