@@ -11,6 +11,7 @@ directory.
 | --- | --- |
 | `cdx [args...]` | Alias for `codex` |
 | `codex-config` | Open the `$CODEX_HOME` directory in `$EDITOR` |
+| `codex-commit` | Commit the staged changes with a message from `codex exec`. See [Generated Commit Messages](#generated-commit-messages) |
 | `codex-clear-archived-sessions` | Delete the files and directories in `$CODEX_HOME/archived_sessions` without asking |
 | `update-codex-marketplaces` | Refresh all configured Git marketplaces |
 | `install-codex` | Install the `codex` cask and create `$CODEX_HOME` if missing |
@@ -28,6 +29,26 @@ The plugin exports `CODEX_HOME` even when Codex is not installed, and keeps
 any value you set before it loads. Apps opened from the Dock or Finder do not
 inherit shell exports, so a custom `CODEX_HOME` does not reach the ChatGPT
 desktop app opened that way.
+
+## Generated Commit Messages
+
+`codex-commit` runs `codex exec` with the `gpt-6-luna` model, low reasoning
+effort, and a read-only sandbox. It saves no session and ignores
+`$CODEX_HOME/config.toml` and the execpolicy rules, so your MCP servers and
+hooks do not load. The command:
+
+1. Stops with an error when nothing is staged.
+2. Sends Codex the staged diffstat, the staged diff, and the subjects of the
+   last 10 commits, so it can reuse their scopes. The diff leaves out `.env`
+   and `.env.*` files, which may hold secrets, and lockfiles (`*.lock`,
+   `*.lockb`, `package-lock.json`, `pnpm-lock.yaml`, `go.sum`), in any
+   directory. Their names still appear in the diffstat.
+3. Asks for a Conventional Commits 1.0.0 message with one of the types
+   `feat`, `fix`, `refactor`, `docs`, `chore`, `test`, `ci`, or `build`, and a
+   lowercase, imperative summary under 50 characters, not counting type and
+   scope.
+4. Commits right away with that message. To change it, run
+   `git commit --amend`.
 
 ## Notes
 

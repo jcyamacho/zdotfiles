@@ -32,6 +32,12 @@ if [[ -d "$HOMEBREW_PREFIX/Caskroom/codex" ]]; then
     edit "$CODEX_HOME"
   }
 
+  codex-commit() {
+    _git_commit_with_generated_message codex exec --ephemeral \
+      --ignore-user-config --ignore-rules --sandbox read-only \
+      -m gpt-6-luna -c model_reasoning_effort=low
+  }
+
   update-codex-marketplaces() {
     info "Updating Codex marketplaces..."
     command codex plugin marketplace upgrade
