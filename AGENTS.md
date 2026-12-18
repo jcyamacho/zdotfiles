@@ -297,6 +297,11 @@ fi
 - Use a single file, `plugins/<tool>.zsh`, by default.
 - Use a subdirectory, `plugins/<tool>/` with `<tool>.plugin.zsh` and a
   `README.md`, when the plugin ships config files or needs detailed docs.
+- A plugin's `README.md` documents only that plugin. Do not describe another
+  plugin's commands or content, and do not link to other README files in this
+  repository, including the root one.
+  When several plugins expose the same behavior, document it in each one's
+  README.
 
 ## Adding a plugin
 
