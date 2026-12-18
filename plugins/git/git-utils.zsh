@@ -71,6 +71,75 @@ git-hook() {
   edit "$hook_file"
 }
 
+# Commits the staged changes with a message that "$@" writes.
+# The command gets the instruction as its last argument and the changes on
+# stdin, and must print only the message.
+_git_commit_with_generated_message() {
+  local stat
+  stat="$(command git diff --cached --stat)" || return
+  [[ -n "$stat" ]] || { error "Nothing staged to commit."; return 1; }
+
+  # Lockfiles are noise and .env files may hold secrets, so the model sees
+  # only their names in the stat.
+  local diff
+  diff="$(command git diff --cached -- . \
+    ':(exclude,glob)**/.env' ':(exclude,glob)**/.env.*' \
+    ':(exclude,glob)**/*.lock' ':(exclude,glob)**/*.lockb' \
+    ':(exclude,glob)**/package-lock.json' ':(exclude,glob)**/pnpm-lock.yaml' \
+    ':(exclude,glob)**/go.sum')" || return
+
+  # A repository without commits has no log.
+  local recent_commits
+  recent_commits="$(command git log --format=%s -n 10 2>/dev/null)"
+
+  local changes="<diffstat>
+$stat
+</diffstat>
+
+<diff>
+$diff
+</diff>
+
+<recent_commits>
+$recent_commits
+</recent_commits>"
+
+  local instruction="Write a commit message for the staged changes in the diffstat and diff.
+
+<format>
+- Use Conventional Commits 1.0.0: <type>(<scope>): <summary>
+- Allowed types: feat, fix, refactor, docs, chore, test, ci, build
+- Reuse a scope from the recent commits when one fits
+- Subject line under 50 chars (excluding type and scope)
+- For material changes, add a blank line then a body explaining what and why
+- Output only the commit message, no quotes or code blocks
+</format>
+
+<style>
+- Imperative mood: \"add feature\" not \"added feature\"
+- Summary in lowercase
+- Describe the change, not the intent or benefit
+</style>"
+
+  # Agents such as codex exec echo the whole prompt and their progress on
+  # stderr, so show it only when the command fails.
+  local stderr_file
+  stderr_file="$(command mktemp)" || return
+
+  local msg result=0
+  {
+    msg="$(command "$@" "$instruction" <<<"$changes" 2>"$stderr_file")" || result=$?
+    (( result == 0 )) || command cat -- "$stderr_file" >&2
+  } always {
+    command rm -f -- "$stderr_file"
+  }
+  (( result == 0 )) || return "$result"
+
+  [[ -n "$msg" ]] || { error "No commit message generated."; return 1; }
+
+  command git commit --message "$msg"
+}
+
 alias gpa="git-pull-all"
 alias ghk-pre-commit="git-hook pre-commit"
 alias ghk-commit-msg="git-hook commit-msg"

@@ -2,8 +2,7 @@
 
 Short aliases and helper functions for [Git](https://git-scm.com/): pull and
 push the current branch on `origin`, pull many repositories at once, and edit
-hooks. Worktree commands live in the separate
-[git-worktree](../git-worktree/README.md) plugin.
+hooks.
 
 ## Commands
 
