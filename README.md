@@ -165,6 +165,10 @@ every missing one.
   terminal agent, through its native installer in `~/.local/bin`.
   `update-cursor-cli` updates it, also through `update-all`, and
   `uninstall-cursor-cli` removes it.
+- `install-darkline`: [Darkline](https://anoma.ly/darkline/) PDF editor and CLI,
+  through its official installer: the CLI in `$CUSTOM_TOOLS_DIR` and the app in
+  `~/Applications`, or in `/Applications` when a copy is already there.
+  `update-darkline` also runs through `update-all`.
 - `install-direnv`: [direnv](https://direnv.net/) per-directory environment
   variables ([direnv plugin](plugins/direnv/README.md))
 - `install-docker`: [Docker](https://www.docker.com/) CLI
