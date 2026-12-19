@@ -167,7 +167,7 @@ every missing one.
   `uninstall-cursor-cli` removes it.
 - `install-darkline`: [Darkline](https://anoma.ly/darkline/) PDF editor and CLI,
   through its official installer: the CLI in `$CUSTOM_TOOLS_DIR` and the app in
-  `~/Applications`, or in `/Applications` when a copy is already there.
+  `/Applications`, or in `~/Applications` when that is not writable.
   `update-darkline` also runs through `update-all`.
 - `install-direnv`: [direnv](https://direnv.net/) per-directory environment
   variables ([direnv plugin](plugins/direnv/README.md))
