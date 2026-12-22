@@ -65,6 +65,18 @@ if [[ -x "$HOME/.local/bin/claude" ]]; then
     edit "$_claude_home"
   }
 
+  claude-skill-usage() {
+    local days="${1:-30}"
+
+    # Claude Code stores only a total count and the last use of each skill, so
+    # the count is not limited to these days.
+    command jq -r --argjson days "$days" '.skillUsage // {} | to_entries
+      | map(select(.value.lastUsedAt / 1000 > now - $days * 86400))
+      | sort_by(-.value.usageCount)[]
+      | [.value.usageCount, (.value.lastUsedAt / 1000 | strflocaltime("%Y-%m-%d")), .key]
+      | @tsv' "$HOME/.claude.json"
+  }
+
   claude-code-settings-load-from-gist() {
     load-file-from-gist "$_claude_home/settings.json" "claude-code-settings"
   }

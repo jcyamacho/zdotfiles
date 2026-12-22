@@ -13,6 +13,10 @@ its Homebrew cask.
   described as `claude-code-settings`. They call the GitHub API through `gh`,
   so sign in first with `gh auth login`. Anyone with a secret gist's URL can
   read it, so keep credentials out of that file.
+- `claude-skill-usage [days]` lists the skills you used in the last `days`
+  days (30 by default), most used first, with the use count and the date of
+  the last use. The count covers all uses, not only those days, because Claude
+  Code does not store the date of each use.
 - `claude-commit` commits the staged changes with a message that Claude Code
   writes. See [Commit Messages](#commit-messages).
 - `update-claude-code` updates the CLI and reloads the shell.
