@@ -140,6 +140,8 @@ every missing one.
 - `install-bat`: [bat](https://github.com/sharkdp/bat) `cat` clone
 - `install-btop`: [btop](https://github.com/aristocratos/btop) resource monitor
 - `install-bun`: [Bun](https://bun.sh/) JavaScript runtime
+- `install-cf`: [Cloudflare CLI](https://developers.cloudflare.com/cf/), run as
+  `cf` or `cloudflare`. It needs npm.
 - `install-chatgpt`: [ChatGPT](https://chatgpt.com/) desktop app with Codex
   ([codex plugin](plugins/codex/README.md))
 - `install-claude-code` for the [Claude Code](https://www.anthropic.com/claude-code)
@@ -289,9 +291,9 @@ These plugins add helper functions and need no external tool:
     affect the command's behavior.
   - Examples: `dotenv -- bun run dev` or
     `dotenv -e production -- bun run start`.
-- [cloudflare](plugins/cloudflare.zsh): exports
-  `CREATE_CLOUDFLARE_TELEMETRY_DISABLED=1` and `WRANGLER_SEND_METRICS=false`
-  to turn off create-cloudflare and Wrangler telemetry.
+- [cloudflare](plugins/cloudflare.zsh): exports `CF_SEND_TELEMETRY=false`,
+  `CREATE_CLOUDFLARE_TELEMETRY_DISABLED=1`, and `WRANGLER_SEND_METRICS=false`
+  to turn off cf, create-cloudflare, and Wrangler telemetry.
 
 ## Utility Functions
 
