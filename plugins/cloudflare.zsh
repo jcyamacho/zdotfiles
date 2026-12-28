@@ -13,7 +13,7 @@ if exists cloudflare; then
     info "Updating cf..."
     # Inside a project that depends on cf, self-update changes that project's
     # copy instead of the global one.
-    (builtin cd -q / && command cloudflare self-update)
+    (builtin cd -q / && npm_config_ignore_scripts=true command cloudflare self-update)
   }
 
   update-cf() {
