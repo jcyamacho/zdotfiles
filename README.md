@@ -79,7 +79,6 @@ because each shell loads the whole file.
 
 ### Starship
 
-- `update-starship`: update Starship and reload the shell.
 - `starship-config`: edit the active configuration and reload the shell.
 - `starship-preset-custom`: apply this repo's [`starship.toml`](starship.toml).
 - `starship-preset-nerd-fonts`, `starship-preset-no-nerd-font`, and
@@ -331,9 +330,9 @@ for details.
 - `update-brew`: update Homebrew and upgrade every formula and cask
   (`--greedy`), which covers most tools installed by zdotfiles, then clean up
   and reload.
-- `update-all`: update everything at once (the repo, Antidote, Homebrew,
-  Starship, and the extra updates of installed tools, such as Node.js versions
-  or Ollama models), then reload.
+- `update-all`: update everything at once (the repo, Antidote, Homebrew, and
+  the extra updates of installed tools, such as Node.js versions or Ollama
+  models), then reload.
 
 ## Performance
 

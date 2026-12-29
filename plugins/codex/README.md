@@ -14,7 +14,7 @@ directory.
 | `codex-commit` | Commit the staged changes with a message from `codex exec`. `cdx-commit` is an alias. See [Generated Commit Messages](#generated-commit-messages) |
 | `codex-clear-archived-sessions` | Delete the files and directories in `$CODEX_HOME/archived_sessions` without asking |
 | `update-codex-marketplaces` | Refresh all configured Git marketplaces |
-| `install-codex` | Install the `codex` cask and create `$CODEX_HOME` if missing |
+| `install-codex` | Install the `codex` cask |
 | `uninstall-codex` | Uninstall the `codex` cask, then ask whether to delete `$CODEX_HOME` (default no) |
 | `install-chatgpt` | Install the `chatgpt` cask |
 | `uninstall-chatgpt` | Ask whether to delete the app's data and sign-in in `~/Library` (default no), uninstall the `chatgpt` cask, and delete its caches in `~/Library/Caches` |
@@ -25,10 +25,12 @@ directory.
 | --- | --- |
 | `CODEX_HOME` | `~/.codex` |
 
-The plugin exports `CODEX_HOME` even when Codex is not installed, and keeps
-any value you set before it loads. Apps opened from the Dock or Finder do not
-inherit shell exports, so a custom `CODEX_HOME` does not reach the ChatGPT
-desktop app opened that way.
+The plugin reads `CODEX_HOME` but does not set it. To use another directory,
+create it and export `CODEX_HOME` in `~/.zshrc`. Codex does not start when
+`CODEX_HOME` points to a directory that does not exist.
+
+Apps opened from the Dock or Finder do not inherit shell exports, so a custom
+`CODEX_HOME` does not reach the ChatGPT desktop app opened that way.
 
 ## Generated Commit Messages
 

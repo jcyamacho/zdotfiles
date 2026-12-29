@@ -14,7 +14,7 @@ dependency checker.
 | Command | Description |
 | --- | --- |
 | `install-dotnet` | Install `dotnetup` in `~/.local/bin`, install the `lts` SDK channel (latest LTS release), and reload the shell |
-| `uninstall-dotnet` | Clear the NuGet caches, delete the global tools, the dotnetup-managed SDKs and state, and `dotnetup`, and reload the shell |
+| `uninstall-dotnet` | Clear the NuGet caches, delete the global tools, the dotnetup-managed SDKs and state, and `dotnetup` with its backups and lock files, and reload the shell |
 | `update-dotnet` | Update `dotnetup` and every tracked SDK and runtime channel, and reload the shell |
 | `nuget-config` | Open the user NuGet config, `~/.nuget/NuGet/NuGet.Config`, in `$EDITOR` |
 | `install-dotnet-ef` | Install the EF Core CLI (package `dotnet-ef`) as a global tool |

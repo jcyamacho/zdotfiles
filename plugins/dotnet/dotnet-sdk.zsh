@@ -41,7 +41,9 @@ if [[ -x "$LOCAL_BIN_DIR/dotnetup" ]]; then
     info "Uninstalling dotnet..."
     # Only dotnet knows where the NuGet caches are, so clear them first.
     command dotnet nuget locals all --clear || warn "Could not clear the NuGet caches"
-    command rm -rf -- "$HOME/.dotnet/tools" "$_dotnetup_data_dir" "$LOCAL_BIN_DIR/dotnetup" || return
+    # dotnetup keeps backups of its old versions and lock files next to itself.
+    command rm -rf -- "$HOME/.dotnet/tools" "$_dotnetup_data_dir" \
+      "$LOCAL_BIN_DIR"/dotnetup{,.old.*,.*.lock}(N) || return
     reload
   }
 

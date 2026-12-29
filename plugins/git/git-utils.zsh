@@ -80,13 +80,14 @@ _git_commit_with_generated_message() {
   [[ -n "$stat" ]] || { error "Nothing staged to commit."; return 1; }
 
   # Lockfiles are noise and .env files may hold secrets, so the model sees
-  # only their names in the stat.
+  # only their names in the stat. Pathspecs are relative to the current
+  # directory, but the commit takes the whole index, so these start at the root.
   local diff
-  diff="$(command git diff --cached -- . \
-    ':(exclude,glob)**/.env' ':(exclude,glob)**/.env.*' \
-    ':(exclude,glob)**/*.lock' ':(exclude,glob)**/*.lockb' \
-    ':(exclude,glob)**/package-lock.json' ':(exclude,glob)**/pnpm-lock.yaml' \
-    ':(exclude,glob)**/go.sum')" || return
+  diff="$(command git diff --cached -- :/ \
+    ':(top,exclude,glob)**/.env' ':(top,exclude,glob)**/.env.*' \
+    ':(top,exclude,glob)**/*.lock' ':(top,exclude,glob)**/*.lockb' \
+    ':(top,exclude,glob)**/package-lock.json' ':(top,exclude,glob)**/pnpm-lock.yaml' \
+    ':(top,exclude,glob)**/go.sum')" || return
 
   # A repository without commits has no log.
   local recent_commits

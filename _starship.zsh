@@ -3,26 +3,10 @@
 export STARSHIP_CONFIG="${STARSHIP_CONFIG:-$HOME/.config/starship.toml}"
 export STARSHIP_LOG="${STARSHIP_LOG:-error}"
 
-update-starship() {
-  _update_starship || return
-  reload
-}
-
-_update_starship() {
-  # A starship installed another way, such as with Homebrew, is updated by its
-  # owner; a second copy here would shadow it.
-  if exists starship && [[ ! -x "$LOCAL_BIN_DIR/starship" ]]; then
-    info "Skipping starship: it is not installed in $LOCAL_BIN_DIR"
-    return 0
-  fi
-
-  info "Updating starship..."
-  _run_remote_installer "https://starship.rs/install.sh" -- --yes --bin-dir "$LOCAL_BIN_DIR" > /dev/null
-}
-
-updates+=(_update_starship)
-
-exists starship || _update_starship || return
+if ! exists starship; then
+  info "Installing starship..."
+  command brew install --no-ask starship || return
+fi
 
 if [[ $TERM != dumb ]]; then
   source-cached-output starship init zsh

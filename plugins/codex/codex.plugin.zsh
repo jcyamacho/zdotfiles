@@ -1,5 +1,4 @@
 # Codex (CLI and ChatGPT desktop app): https://developers.openai.com/codex/cli
-export CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 
 if [[ -d "$HOMEBREW_PREFIX/Caskroom/chatgpt" ]]; then
   uninstall-chatgpt() {
@@ -31,7 +30,7 @@ if [[ -d "$HOMEBREW_PREFIX/Caskroom/codex" ]]; then
   alias cdx-commit="codex-commit"
 
   codex-config() {
-    edit "$CODEX_HOME"
+    edit "${CODEX_HOME:-$HOME/.codex}"
   }
 
   codex-commit() {
@@ -48,7 +47,7 @@ if [[ -d "$HOMEBREW_PREFIX/Caskroom/codex" ]]; then
   updates+=(update-codex-marketplaces)
 
   codex-clear-archived-sessions() {
-    local archive_dir="${CODEX_HOME:?}/archived_sessions"
+    local archive_dir="${CODEX_HOME:-$HOME/.codex}/archived_sessions"
     local -a archived_sessions
     archived_sessions=("$archive_dir"/*(N))
     if (( ${#archived_sessions[@]} == 0 )); then
@@ -64,8 +63,9 @@ if [[ -d "$HOMEBREW_PREFIX/Caskroom/codex" ]]; then
     info "Uninstalling codex..."
     command brew uninstall --cask --force codex || return
 
-    if confirm "Delete Codex data in $CODEX_HOME, which the ChatGPT desktop app also uses?" no; then
-      command rm -rf -- "$CODEX_HOME"
+    local codex_home="${CODEX_HOME:-$HOME/.codex}"
+    if confirm "Delete Codex data in $codex_home, which the ChatGPT desktop app also uses?" no; then
+      command rm -rf -- "$codex_home"
     fi
 
     reload
@@ -74,8 +74,6 @@ else
   install-codex() {
     info "Installing codex..."
     command brew install --no-ask --cask --adopt codex || return
-    # Codex refuses to start when the exported CODEX_HOME does not exist.
-    command mkdir -p -- "$CODEX_HOME" || return
     reload
   }
 fi
