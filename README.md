@@ -146,7 +146,7 @@ every missing one.
 - `install-claude-code` for the [Claude Code](https://www.anthropic.com/claude-code)
   coding agent and `install-claude-desktop` for the
   [Claude desktop app](https://claude.com/download)
-  ([claude-code plugin](plugins/claude-code/README.md))
+  ([claude plugin](plugins/claude/README.md))
 - `install-cloudflare-warp`:
   [Cloudflare WARP](https://developers.cloudflare.com/warp-client/) VPN and
   Zero Trust client, with the `warp-cli` command. It installs from a package,

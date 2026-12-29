@@ -1,4 +1,4 @@
-# claude-code
+# claude
 
 Manages Claude Code through its native installer and Claude Desktop through
 its Homebrew cask.
