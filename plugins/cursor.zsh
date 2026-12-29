@@ -19,19 +19,15 @@ else
   }
 fi
 
-# The native CLI installer always uses ~/.local/bin. Appended so that, when it
-# is already on $path as $CUSTOM_TOOLS_DIR, it keeps its position.
-path+=("$HOME/.local/bin")
-
-if [[ -x "$HOME/.local/bin/cursor-agent" ]]; then
+if [[ -x "$LOCAL_BIN_DIR/cursor-agent" ]]; then
   uninstall-cursor-cli() {
     info "Uninstalling cursor CLI..."
-    if [[ "$HOME/.local/bin/agent" -ef "$HOME/.local/bin/cursor-agent" ]]; then
-      command rm -f -- "$HOME/.local/bin/agent" || return
+    if [[ "$LOCAL_BIN_DIR/agent" -ef "$LOCAL_BIN_DIR/cursor-agent" ]]; then
+      command rm -f -- "$LOCAL_BIN_DIR/agent" || return
     fi
 
     # The CLI also installs a `cursor` shim that forwards to the IDE or agent.
-    command rm -f -- "$HOME/.local/bin/cursor" "$HOME/.local/bin/cursor-agent" || return
+    command rm -f -- "$LOCAL_BIN_DIR/cursor" "$LOCAL_BIN_DIR/cursor-agent" || return
     command rm -rf -- "$HOME/.local/share/cursor-agent" || return
     reload
   }

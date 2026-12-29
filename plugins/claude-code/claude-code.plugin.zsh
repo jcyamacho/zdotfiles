@@ -43,13 +43,12 @@ else
   }
 fi
 
-# The native installer always places its launcher in ~/.local/bin.
-if [[ -x "$HOME/.local/bin/claude" ]]; then
+if [[ -x "$LOCAL_BIN_DIR/claude" ]]; then
   typeset -g _claude_home="$HOME/.claude"
 
   uninstall-claude-code() {
     info "Uninstalling claude..."
-    command rm -f -- "$HOME/.local/bin/claude" || return
+    command rm -f -- "$LOCAL_BIN_DIR/claude" || return
     command rm -rf -- "$HOME/.local/share/claude"
 
     local state_file="$HOME/.claude.json"

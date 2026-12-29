@@ -14,11 +14,11 @@ typeset -gU path
 typeset -gU fpath
 fpath=("$_zdotfiles_completions_dir" "${fpath[@]}")
 
-# CUSTOM_TOOLS_DIR
-CUSTOM_TOOLS_DIR="${CUSTOM_TOOLS_DIR:-$HOME/.local/bin}"
-[[ -d "$CUSTOM_TOOLS_DIR" ]] || command mkdir -p -- "$CUSTOM_TOOLS_DIR"
-path=("$CUSTOM_TOOLS_DIR" "${path[@]}")
-# CUSTOM_TOOLS_DIR end
+# LOCAL_BIN_DIR
+LOCAL_BIN_DIR="$HOME/.local/bin"
+[[ -d "$LOCAL_BIN_DIR" ]] || command mkdir -p -- "$LOCAL_BIN_DIR"
+path=("$LOCAL_BIN_DIR" "${path[@]}")
+# LOCAL_BIN_DIR end
 
 # UTILS
 builtin source "$ZDOTFILES_DIR/_utils.zsh"

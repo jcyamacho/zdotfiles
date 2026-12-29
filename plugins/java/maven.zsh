@@ -19,13 +19,13 @@ _java_install_maven() {
     512 "apache-maven-$version" mvn
 }
 
-if [[ -x "$CUSTOM_TOOLS_DIR/.java/maven/bin/mvn" ]]; then
-  path=("$CUSTOM_TOOLS_DIR/.java/maven/bin" "${path[@]}")
+if [[ -x "$_java_dist_dir/maven/bin/mvn" ]]; then
+  path=("$_java_dist_dir/maven/bin" "${path[@]}")
 
   uninstall-maven() {
     info "Uninstalling Maven..."
-    command rm -rf -- "$CUSTOM_TOOLS_DIR/.java/maven" || return
-    path=("${(@)path:#$CUSTOM_TOOLS_DIR/.java/maven/bin}")
+    command rm -rf -- "$_java_dist_dir/maven" || return
+    path=("${(@)path:#$_java_dist_dir/maven/bin}")
     reload
   }
 

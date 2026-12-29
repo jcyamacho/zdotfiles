@@ -54,7 +54,6 @@ Set these variables in `~/.zshrc`, before the `source` line:
 | --- | --- | --- |
 | `ZDOTFILES_DIR` | `~/.zdotfiles` | Repository location |
 | `ZDOTFILES_CACHE_DIR` | `${XDG_CACHE_HOME:-~/.cache}/zdotfiles` | Cached tool init scripts and completions |
-| `CUSTOM_TOOLS_DIR` | `~/.local/bin` | Install location of self-managed tools |
 | `EDITOR` | `zed --wait` with Zed installed, otherwise `vim` | Editor for `edit`, `zsh-config`, and the `*-config` helpers |
 | `GIT_WORKTREE_BASE` | Parent directory of the main worktree | Where `gwt` creates worktrees ([git-worktree](plugins/git-worktree/README.md)) |
 | `STARSHIP_CONFIG` | `~/.config/starship.toml` | Starship configuration file |
@@ -168,7 +167,7 @@ every missing one.
   `update-cursor-cli` updates it, also through `update-all`, and
   `uninstall-cursor-cli` removes it.
 - `install-darkline`: [Darkline](https://anoma.ly/darkline/) PDF editor and CLI,
-  through its official installer: the CLI in `$CUSTOM_TOOLS_DIR` and the app in
+  through its official installer: the CLI in `~/.local/bin` and the app in
   `/Applications`, or in `~/Applications` when that is not writable.
   `update-darkline` also runs through `update-all`.
 - `install-direnv`: [direnv](https://direnv.net/) per-directory environment

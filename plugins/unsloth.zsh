@@ -19,7 +19,7 @@ if [[ -d "$HOMEBREW_PREFIX/Caskroom/unsloth" ]]; then
       "$unsloth_dir"/{llama.cpp,node,whisper.cpp,audio.cpp,stable-diffusion.cpp,.cache,.staging} \
       "$unsloth_dir"/.*.install.lock(N) \
       "$HOME/Library/Caches/ai.unsloth.studio"
-    [[ -L "$HOME/.local/bin/unsloth" ]] && command rm -f -- "$HOME/.local/bin/unsloth"
+    [[ -L "$LOCAL_BIN_DIR/unsloth" ]] && command rm -f -- "$LOCAL_BIN_DIR/unsloth"
     # Fails, and keeps the directory, while it holds Studio data the user kept.
     command rmdir -- "$unsloth_dir" 2>/dev/null
 

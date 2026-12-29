@@ -1,5 +1,7 @@
 # java (verified Maven and Gradle distributions): https://maven.apache.org/install.html
 
+typeset -g _java_dist_dir="${XDG_DATA_HOME:-$HOME/.local/share}"
+
 _java_install_distribution() {
   local tool="${1:?missing tool}"
   local version="${2:?missing version}"
@@ -8,7 +10,7 @@ _java_install_distribution() {
   local archive_dir="${5:?missing archive directory}"
   local binary="${6:?missing executable}"
 
-  local destination="$CUSTOM_TOOLS_DIR/.java/$tool"
+  local destination="$_java_dist_dir/$tool"
   if [[ -r "$destination/version" && "$(< "$destination/version")" == "$version" ]]; then
     info "$tool $version is already installed"
     return 0
@@ -20,8 +22,8 @@ _java_install_distribution() {
   fi
 
   local tmp
-  command mkdir -p -- "$CUSTOM_TOOLS_DIR/.java" || return
-  tmp="$(command mktemp -d "$CUSTOM_TOOLS_DIR/.java/.$tool.XXXXXX")" || return
+  command mkdir -p -- "$_java_dist_dir" || return
+  tmp="$(command mktemp -d "$_java_dist_dir/.$tool.XXXXXX")" || return
 
   info "Installing $tool $version..."
   {

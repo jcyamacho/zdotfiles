@@ -4,10 +4,10 @@
 # action, so install, update, and uninstall always act on the same copy.
 _darkline_installer() {
   _run_remote_installer "https://anoma.ly/release/darkline/cli/stable/install-sh" \
-    --env "READER_INSTALL=$CUSTOM_TOOLS_DIR" -- "$@"
+    --env "READER_INSTALL=$LOCAL_BIN_DIR" -- "$@"
 }
 
-if [[ -x "$CUSTOM_TOOLS_DIR/darkline" ]]; then
+if [[ -x "$LOCAL_BIN_DIR/darkline" ]]; then
   uninstall-darkline() {
     info "Uninstalling Darkline..."
     _darkline_installer uninstall || return

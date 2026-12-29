@@ -12,7 +12,7 @@ if [[ ! -x "$HOMEBREW_PREFIX/bin/brew" ]]; then
 fi
 
 # Appended, not prepended: in login shells, path_helper also puts Homebrew after
-# the system and $CUSTOM_TOOLS_DIR entries, so a tool present in both resolves
+# the system and $LOCAL_BIN_DIR entries, so a tool present in both resolves
 # the same way in every shell.
 path=("${path[@]}" "$HOMEBREW_PREFIX"/{bin,sbin})
 

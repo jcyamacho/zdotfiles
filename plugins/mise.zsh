@@ -1,6 +1,6 @@
 # mise (dev tools, env vars, task runner): https://mise.jdx.dev/
 
-if [[ -x "$CUSTOM_TOOLS_DIR/mise" ]]; then
+if [[ -x "$LOCAL_BIN_DIR/mise" ]]; then
   # Activation includes the current PATH, so generate it for each session.
   builtin source <(command mise activate zsh)
 
@@ -26,7 +26,7 @@ if [[ -x "$CUSTOM_TOOLS_DIR/mise" ]]; then
 else
   install-mise() {
     info "Installing mise..."
-    _run_remote_installer "https://mise.run" --env "MISE_INSTALL_PATH=$CUSTOM_TOOLS_DIR/mise" || return
+    _run_remote_installer "https://mise.run" --env "MISE_INSTALL_PATH=$LOCAL_BIN_DIR/mise" || return
     reload
   }
 fi

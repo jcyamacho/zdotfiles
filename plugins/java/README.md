@@ -16,10 +16,10 @@ official binary distributions. The plugin also selects an installed JDK for
 | `uninstall-java-21` | Uninstall the `corretto@21` cask; if `JAVA_HOME` points to it, select another JDK |
 | `install-maven` | Install the newest Maven 3 release |
 | `update-maven` | Replace the installed Maven with the newest Maven 3 release |
-| `uninstall-maven` | Delete `$CUSTOM_TOOLS_DIR/.java/maven` |
+| `uninstall-maven` | Delete `~/.local/share/maven` |
 | `install-gradle` | Install the current Gradle release |
 | `update-gradle` | Replace the installed Gradle with the current release |
-| `uninstall-gradle` | Delete `$CUSTOM_TOOLS_DIR/.java/gradle` |
+| `uninstall-gradle` | Delete `~/.local/share/gradle` |
 
 Each command reloads the shell after it succeeds. An install command exists
 only while the plugin's own copy of its tool is missing, and the update and
@@ -74,12 +74,11 @@ commands never install a JDK.
 
 | Tool | Version source | Checksum | Install directory |
 | --- | --- | --- | --- |
-| Maven | Newest `3.x.y` release listed at <https://downloads.apache.org/maven/maven-3/> | SHA-512 | `$CUSTOM_TOOLS_DIR/.java/maven` |
-| Gradle | `version` field of <https://services.gradle.org/versions/current> | SHA-256 | `$CUSTOM_TOOLS_DIR/.java/gradle` |
+| Maven | Newest `3.x.y` release listed at <https://downloads.apache.org/maven/maven-3/> | SHA-512 | `~/.local/share/maven` |
+| Gradle | `version` field of <https://services.gradle.org/versions/current> | SHA-256 | `~/.local/share/gradle` |
 
-`CUSTOM_TOOLS_DIR` defaults to `~/.local/bin`. To change it, set it in
-`~/.zshrc` before the line that sources the dotfiles. The plugin prepends each
-tool's `bin` directory to `PATH`.
+If `XDG_DATA_HOME` is set, it replaces `~/.local/share`. The plugin prepends
+each tool's `bin` directory to `PATH`.
 
 The install and update commands download the archive and its published
 checksum over HTTPS and stop if they do not match. They then run

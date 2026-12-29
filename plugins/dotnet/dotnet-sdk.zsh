@@ -1,7 +1,7 @@
 # .NET SDK through dotnetup (user-level toolchain manager): https://learn.microsoft.com/dotnet/core/tools/dotnetup/
 typeset -g _dotnetup_data_dir="$HOME/Library/Application Support/dotnetup"
 
-if [[ -x "$CUSTOM_TOOLS_DIR/dotnetup" ]]; then
+if [[ -x "$LOCAL_BIN_DIR/dotnetup" ]]; then
   export DOTNET_CLI_TELEMETRY_OPTOUT=1
   export DOTNET_NOLOGO=1
 
@@ -41,7 +41,7 @@ if [[ -x "$CUSTOM_TOOLS_DIR/dotnetup" ]]; then
     info "Uninstalling dotnet..."
     # Only dotnet knows where the NuGet caches are, so clear them first.
     command dotnet nuget locals all --clear || warn "Could not clear the NuGet caches"
-    command rm -rf -- "$HOME/.dotnet/tools" "$_dotnetup_data_dir" "$CUSTOM_TOOLS_DIR/dotnetup" || return
+    command rm -rf -- "$HOME/.dotnet/tools" "$_dotnetup_data_dir" "$LOCAL_BIN_DIR/dotnetup" || return
     reload
   }
 
@@ -61,10 +61,10 @@ else
   install-dotnet() {
     info "Installing dotnet..."
     _run_remote_installer "https://aka.ms/dotnetup/get-dotnetup.sh" \
-      -- --install-dir "$CUSTOM_TOOLS_DIR" || return
+      -- --install-dir "$LOCAL_BIN_DIR" || return
     # The opt-outs above are not exported until dotnetup is installed.
     DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 \
-      command "$CUSTOM_TOOLS_DIR/dotnetup" install lts --interactive false || return
+      command "$LOCAL_BIN_DIR/dotnetup" install lts --interactive false || return
     reload
   }
 fi

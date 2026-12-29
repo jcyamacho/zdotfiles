@@ -11,13 +11,13 @@ update-starship() {
 _update_starship() {
   # A starship installed another way, such as with Homebrew, is updated by its
   # owner; a second copy here would shadow it.
-  if exists starship && [[ ! -x "$CUSTOM_TOOLS_DIR/starship" ]]; then
-    info "Skipping starship: it is not installed in $CUSTOM_TOOLS_DIR"
+  if exists starship && [[ ! -x "$LOCAL_BIN_DIR/starship" ]]; then
+    info "Skipping starship: it is not installed in $LOCAL_BIN_DIR"
     return 0
   fi
 
   info "Updating starship..."
-  _run_remote_installer "https://starship.rs/install.sh" -- --yes --bin-dir "$CUSTOM_TOOLS_DIR" > /dev/null
+  _run_remote_installer "https://starship.rs/install.sh" -- --yes --bin-dir "$LOCAL_BIN_DIR" > /dev/null
 }
 
 updates+=(_update_starship)

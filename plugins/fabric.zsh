@@ -1,9 +1,9 @@
 # fabric (AI prompts framework): https://github.com/danielmiessler/fabric
-[[ -x "$CUSTOM_TOOLS_DIR/fabric" ]] || {
+[[ -x "$LOCAL_BIN_DIR/fabric" ]] || {
   install-fabric() {
     info "Installing fabric..."
     _run_remote_installer "https://raw.githubusercontent.com/danielmiessler/fabric/main/scripts/installer/install.sh" \
-      --env "INSTALL_DIR=$CUSTOM_TOOLS_DIR" || return
+      --env "INSTALL_DIR=$LOCAL_BIN_DIR" || return
     info "Run 'fabric --setup' to configure API keys"
     reload
   }
@@ -37,7 +37,7 @@ yt() {
 
 uninstall-fabric() {
   info "Uninstalling fabric..."
-  command rm -f -- "$CUSTOM_TOOLS_DIR/fabric" || return
+  command rm -f -- "$LOCAL_BIN_DIR/fabric" || return
 
   if confirm "Delete fabric config, API keys, and patterns in $_fabric_config_dir?" no; then
     command rm -rf -- "$_fabric_config_dir"
@@ -49,7 +49,7 @@ uninstall-fabric() {
 _update_fabric() {
   info "Updating fabric..."
   _run_remote_installer "https://raw.githubusercontent.com/danielmiessler/fabric/main/scripts/installer/install.sh" \
-    --env "INSTALL_DIR=$CUSTOM_TOOLS_DIR"
+    --env "INSTALL_DIR=$LOCAL_BIN_DIR"
 }
 
 update-fabric() {

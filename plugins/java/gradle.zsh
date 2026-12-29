@@ -15,13 +15,13 @@ _java_install_gradle() {
     256 "gradle-$version" gradle
 }
 
-if [[ -x "$CUSTOM_TOOLS_DIR/.java/gradle/bin/gradle" ]]; then
-  path=("$CUSTOM_TOOLS_DIR/.java/gradle/bin" "${path[@]}")
+if [[ -x "$_java_dist_dir/gradle/bin/gradle" ]]; then
+  path=("$_java_dist_dir/gradle/bin" "${path[@]}")
 
   uninstall-gradle() {
     info "Uninstalling Gradle..."
-    command rm -rf -- "$CUSTOM_TOOLS_DIR/.java/gradle" || return
-    path=("${(@)path:#$CUSTOM_TOOLS_DIR/.java/gradle/bin}")
+    command rm -rf -- "$_java_dist_dir/gradle" || return
+    path=("${(@)path:#$_java_dist_dir/gradle/bin}")
     reload
   }
 

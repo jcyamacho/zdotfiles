@@ -27,6 +27,12 @@ Intel build.
   repeating it here. When a fix would add code only to preserve an override of
   an installer's default, propose removing the override first. The opinionated
   setup of a tool is not such an override: keep it unless it stops being useful.
+- For a self-managed tool, use the installer's own uninstall action when it has
+  one. When the installer puts a standalone binary into a directory that you can
+  choose, always pass `$LOCAL_BIN_DIR`, which is always `~/.local/bin`, even when
+  it is the installer's default. Let the installer choose where anything else
+  goes, such as an app. When a tool keeps everything in its own directory, such
+  as `~/.<tool>`, keep that directory and prepend its `bin` to `$path`.
 
 ## Startup
 
@@ -153,7 +159,7 @@ tool's configuration and `uninstall-<tool>`, or only `install-<tool>`:
 | --- | --- | --- |
 | Homebrew formula | It has no heavy dependencies (check `brew info`) | `exists <cmd>` |
 | Homebrew cask | Same as a formula | `[[ -d "$HOMEBREW_PREFIX/Caskroom/<cask>" ]]` |
-| The tool's installer (self-managed) | Homebrew would add runtimes such as node or python | The installed path, such as `[[ -x "$CUSTOM_TOOLS_DIR/<cmd>" ]]` |
+| The tool's installer (self-managed) | Homebrew would add runtimes such as node or python | The installed path, such as `[[ -x "$LOCAL_BIN_DIR/<cmd>" ]]` |
 
 - For casks and self-managed tools, do not guard on `exists`: a copy installed
   another way must get `install-<tool>`, not lifecycle commands that act on it.
@@ -227,12 +233,12 @@ fi
 Self-managed (remove `source-cached-output` when the tool has no shell init):
 
 ```zsh
-if [[ -x "$CUSTOM_TOOLS_DIR/tool" ]]; then
+if [[ -x "$LOCAL_BIN_DIR/tool" ]]; then
   source-cached-output tool init zsh
 
   uninstall-tool() {
     info "Uninstalling tool..."
-    command rm -f -- "$CUSTOM_TOOLS_DIR/tool" || return
+    command rm -f -- "$LOCAL_BIN_DIR/tool" || return
     reload
   }
 
@@ -251,7 +257,7 @@ else
   install-tool() {
     info "Installing tool..."
     _run_remote_installer "https://..." \
-      -- --bin-dir "$CUSTOM_TOOLS_DIR" || return
+      -- --bin-dir "$LOCAL_BIN_DIR" || return
     reload
   }
 fi

@@ -13,7 +13,7 @@ dependency checker.
 
 | Command | Description |
 | --- | --- |
-| `install-dotnet` | Install `dotnetup` in `$CUSTOM_TOOLS_DIR`, install the `lts` SDK channel (latest LTS release), and reload the shell |
+| `install-dotnet` | Install `dotnetup` in `~/.local/bin`, install the `lts` SDK channel (latest LTS release), and reload the shell |
 | `uninstall-dotnet` | Clear the NuGet caches, delete the global tools, the dotnetup-managed SDKs and state, and `dotnetup`, and reload the shell |
 | `update-dotnet` | Update `dotnetup` and every tracked SDK and runtime channel, and reload the shell |
 | `nuget-config` | Open the user NuGet config, `~/.nuget/NuGet/NuGet.Config`, in `$EDITOR` |
@@ -22,7 +22,7 @@ dependency checker.
 | `update-dotnet-tools` | Update every installed global tool with `dotnet tool update --all -g` |
 
 `install-dotnet` exists only while `dotnetup` is missing from
-`$CUSTOM_TOOLS_DIR`, and `uninstall-dotnet`, `update-dotnet`, and
+`~/.local/bin`, and `uninstall-dotnet`, `update-dotnet`, and
 `nuget-config` only when it is there. The tool commands exist only when
 `dotnet` is on `PATH`, and a tool installer is also not defined when its
 command, `dotnet-ef` or `dotnet-outdated`, is already in `~/.dotnet/tools`.
@@ -39,7 +39,7 @@ profile.
 
 ## Environment Variables
 
-Exported only when `dotnetup` is in `$CUSTOM_TOOLS_DIR`:
+Exported only when `dotnetup` is in `~/.local/bin`:
 
 | Variable | Value |
 | --- | --- |
@@ -58,7 +58,7 @@ anywhere else only hides the SDKs that dotnetup installs.
 
 ## PATH and Completion
 
-When `dotnetup` is in `$CUSTOM_TOOLS_DIR`, the plugin also:
+When `dotnetup` is in `~/.local/bin`, the plugin also:
 
 - Prepends `DOTNET_ROOT`, which contains `dotnet`, and `~/.dotnet/tools`, where
   `dotnet tool install -g` puts global tools, to `PATH`
