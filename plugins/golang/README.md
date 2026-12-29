@@ -14,6 +14,9 @@ Everything except `install-go` is defined only when `go` is on `PATH`.
 | `install-go` | Install Go and golangci-lint with Homebrew and turn off Go telemetry |
 | `uninstall-go` | Uninstall golangci-lint and Go with Homebrew, clear Go's build cache, then ask whether to delete `$GOPATH`, including its read-only module cache (default no) |
 
+`uninstall-go` stops before changing anything when Go was not installed with
+Homebrew.
+
 `update-brew` upgrades Go and golangci-lint along with other Homebrew packages.
 
 ## Aliases

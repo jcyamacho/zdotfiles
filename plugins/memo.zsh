@@ -27,6 +27,7 @@ else
 
     exists claude && command memo hook claude
     exists codex && command memo hook codex
+    { exists cursor || exists cursor-agent } && command memo hook cursor
 
     reload
   }

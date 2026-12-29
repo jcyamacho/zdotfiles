@@ -42,8 +42,9 @@ exist once uv is installed.
 | `update-python` | Alias for `update-uv` |
 | `uninstall-python` | Alias for `uninstall-uv` |
 
-`install-uv` runs `uv python install --default`, which also installs `python`
-and `python3` executables.
+`install-uv` installs the latest stable Python as the default, which also
+installs `python` and `python3` executables. It ignores the `.python-version`
+file of the current project.
 
 `update-uv` upgrades uv with Homebrew and upgrades installed Python versions to
 their latest patch releases. When a newer stable CPython release is available,

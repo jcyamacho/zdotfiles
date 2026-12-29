@@ -2,7 +2,8 @@
 if [[ -d "$HOMEBREW_PREFIX/Caskroom/t3-code" ]]; then
   export T3CODE_TELEMETRY_ENABLED=false
   path=("$HOME/.t3/bin" "${path[@]}")
-  cache-completion t3 --completions zsh
+  # The app creates the t3 command, so it is missing right after the install.
+  exists t3 && cache-completion t3 --completions zsh
 
   uninstall-t3-code() {
     local t3_home="$HOME/.t3"

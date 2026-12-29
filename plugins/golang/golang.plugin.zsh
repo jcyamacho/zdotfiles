@@ -29,6 +29,13 @@ if exists go; then
   }
 
   uninstall-go() {
+    # The steps below remove golangci-lint and the build cache before brew
+    # removes go, so a go that brew does not own must stop here.
+    command brew list --formula go &>/dev/null || {
+      error "go is not installed with Homebrew. Uninstall it with the tool that installed it."
+      return 1
+    }
+
     info "Uninstalling golangci-lint..."
     command brew uninstall golangci-lint
 

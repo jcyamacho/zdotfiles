@@ -1,6 +1,6 @@
 # ZDOTFILES
 
-A compact zsh setup for macOS 15 or later.
+A compact zsh setup for Macs with Apple silicon and macOS 15 or later.
 [Antidote](https://github.com/mattmc3/antidote) manages the plugins,
 [Starship](https://starship.rs) draws the prompt, and a single `zshrc.sh`
 drives everything.
@@ -207,9 +207,10 @@ every missing one.
 - `install-lsd`: [lsd](https://github.com/lsd-rs/lsd) `ls` alternative, with a
   config and color theme
 - `install-memo`: [memo](https://github.com/jcyamacho/memo) durable memory CLI.
-  It configures the session-start hook for Claude Code and Codex when they are
-  installed; for an agent installed later, run `memo hook claude` or
-  `memo hook codex`. `memo-config` opens the memory store.
+  It configures the session-start hook for Claude Code, Codex, and Cursor when
+  they are installed; for an agent installed later, run `memo hook claude`,
+  `memo hook codex`, or `memo hook cursor`. `memo-config` opens the memory
+  store.
 - `install-mise`: [mise](https://mise.jdx.dev/) dev tools, environment
   variables, and task runner
 - `install-nub`: [Nub](https://nubjs.com/) all-in-one Node.js toolkit

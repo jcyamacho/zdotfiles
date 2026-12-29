@@ -1,35 +1,17 @@
 # python uv lifecycle (install/update/uninstall): https://docs.astral.sh/uv/
 
+# The explicit version keeps uv from reading the .python-version of the current
+# project, which would make that version the default.
+_install_latest_uv_python() {
+  command uv python install 3 --upgrade --default \
+    --preview-features python-install-default
+}
+
 if exists uv; then
-  _get_latest_python_version() {
-    command uv python list "$@" \
-      | command awk '{print $1}' \
-      | command grep -E '^cpython-[0-9]+\.[0-9]+\.[0-9]+-' \
-      | command sort -V \
-      | command tail -n1
-  }
-
-  _update_uv_python() {
-    command uv python upgrade || return
-
-    local latest="$(_get_latest_python_version --only-downloads)"
-    if [[ -z "$latest" ]]; then
-      warn "No downloadable python version found."
-      return 0
-    fi
-
-    # Without --managed-python, a Homebrew Python of the same version would
-    # count as installed and the managed default would never be installed.
-    local installed="$(_get_latest_python_version --only-installed --managed-python)"
-    if [[ "$latest" != "$installed" ]]; then
-      info "Installing new version: $latest..."
-      command uv python install "$latest" --default --preview-features python-install-default
-    fi
-  }
-
   _update_uv_resources() {
     info "Updating python..."
-    _update_uv_python || return
+    command uv python upgrade || return
+    _install_latest_uv_python || return
     info "Updating tools..."
     command uv tool upgrade --all
   }
@@ -115,7 +97,7 @@ else
     builtin rehash
 
     info "Installing python..."
-    command uv python install --default --preview-features python-install-default || return
+    _install_latest_uv_python || return
 
     reload
   }

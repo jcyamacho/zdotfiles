@@ -10,6 +10,10 @@ Several people share this setup across different Macs, and each Mac has its own
 set of installed tools. Every change must work for all of them, whatever the
 current machine has installed.
 
+Support only Macs with Apple silicon. Do not add code for Intel Macs, such as
+the `/usr/local` Homebrew prefix, and do not reject a package because it has no
+Intel build.
+
 ## When a change is worth making
 
 - Make a change only when it fixes a real bug, or when its benefit is decisive

@@ -3,14 +3,14 @@
 if exists nub; then
   uninstall-nub() {
     info "Uninstalling Nub..."
-    command brew uninstall nubjs/tap/nub || return
+    command brew uninstall nub || return
     command rm -rf -- "$HOME/.cache/nub"
     reload
   }
 else
   install-nub() {
     info "Installing Nub..."
-    command brew install --no-ask nubjs/tap/nub || return
+    command brew install --no-ask nub || return
     reload
   }
 fi

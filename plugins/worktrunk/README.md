@@ -54,8 +54,9 @@ Each provider file in [`config/`](config) holds only the
 `[commit.generation]` command that generates commit messages with an LLM:
 
 - [`claude.toml`](config/claude.toml): runs `claude -p` with the `haiku` model,
-  thinking turned off, and no tools, slash commands, settings files, system
-  prompt, or saved session
+  thinking turned off, and no saved session, system prompt, tools, or
+  customizations such as skills, plugins, and `CLAUDE.md`. It reads only the
+  user settings file, which can hold the authentication setup.
 - [`codex.toml`](config/codex.toml): runs `codex exec` with the `gpt-6-luna`
   model, low reasoning effort, and a read-only sandbox, without saving a
   session, then extracts the reply with `jq`, which must be installed
