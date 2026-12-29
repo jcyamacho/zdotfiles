@@ -105,8 +105,11 @@ if [[ -x "$HOME/.local/bin/claude" ]]; then
     command claude plugin marketplace update
   }
 
-  alias cc="CLAUDE_CODE_NO_FLICKER=1 command claude"
+  alias cc="command claude"
+  # Claude Code disables some features while DO_NOT_TRACK is set.
+  alias cc-full="command env -u DO_NOT_TRACK claude"
   alias cc-config="claude-code-config"
+  alias cc-commit="claude-commit"
 
   updates+=(_update_claude_code update-claude-code-marketplaces)
 else

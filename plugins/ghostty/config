@@ -3,7 +3,7 @@ font-family = Monaspace Neon
 font-size = 14
 
 # Theme & readability
-theme = catppuccin-mocha.conf
+theme = Catppuccin Mocha
 minimum-contrast = 1.3
 
 # Rendering (macOS)

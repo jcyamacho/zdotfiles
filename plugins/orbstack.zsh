@@ -9,20 +9,6 @@ if [[ -d "$HOMEBREW_PREFIX/Caskroom/orbstack" ]]; then
     local -a zap=()
     if confirm "Delete all OrbStack data (Linux machines, containers, images, and volumes)?" no; then
       zap=(--zap)
-
-      if exists docker; then
-        local docker_context
-        docker_context="$(command docker context show 2>/dev/null)"
-
-        if [[ "$docker_context" == orbstack ]]; then
-          info "Pruning orbstack docker data..."
-          command docker system prune --all --volumes --force
-        else
-          warn "Skipping docker system prune because current Docker context is '${docker_context:-unknown}', not 'orbstack'"
-        fi
-      else
-        warn "Skipping docker system prune because docker is not available"
-      fi
     fi
 
     info "Uninstalling orbstack..."

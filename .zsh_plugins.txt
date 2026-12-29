@@ -2,11 +2,12 @@ $ZDOTFILES_DIR/plugins/git
 $ZDOTFILES_DIR/plugins/git-worktree
 $ZDOTFILES_DIR/plugins/dotenv.zsh
 
+# Before the tools below, so completions they register replace carapace's.
+$ZDOTFILES_DIR/plugins/carapace.zsh
+
 $ZDOTFILES_DIR/plugins/worktrunk
 
 $ZDOTFILES_DIR/plugins/soto.zsh
-
-$ZDOTFILES_DIR/plugins/carapace.zsh
 
 $ZDOTFILES_DIR/plugins/github-cli
 

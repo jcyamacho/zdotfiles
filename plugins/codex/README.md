@@ -2,7 +2,7 @@
 
 Manages the [OpenAI Codex CLI](https://developers.openai.com/codex/cli) and the
 [ChatGPT](https://chatgpt.com/) desktop app, which includes Codex, through
-their Homebrew casks, and adds a `cdx` alias and helpers for the Codex home
+their Homebrew casks, and adds `cdx` aliases and helpers for the Codex home
 directory.
 
 ## Commands
@@ -10,8 +10,8 @@ directory.
 | Command | Description |
 | --- | --- |
 | `cdx [args...]` | Alias for `codex` |
-| `codex-config` | Open the `$CODEX_HOME` directory in `$EDITOR` |
-| `codex-commit` | Commit the staged changes with a message from `codex exec`. See [Generated Commit Messages](#generated-commit-messages) |
+| `codex-config` | Open the `$CODEX_HOME` directory in `$EDITOR`. `cdx-config` is an alias |
+| `codex-commit` | Commit the staged changes with a message from `codex exec`. `cdx-commit` is an alias. See [Generated Commit Messages](#generated-commit-messages) |
 | `codex-clear-archived-sessions` | Delete the files and directories in `$CODEX_HOME/archived_sessions` without asking |
 | `update-codex-marketplaces` | Refresh all configured Git marketplaces |
 | `install-codex` | Install the `codex` cask and create `$CODEX_HOME` if missing |

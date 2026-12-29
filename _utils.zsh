@@ -22,17 +22,6 @@ _confirm_discard_input() {
   done
 }
 
-_confirm_read_line() {
-  local char
-  REPLY=""
-
-  while true; do
-    builtin read -k 1 char 2>/dev/null || return 1
-    [[ "$char" == $'\n' ]] && return 0
-    REPLY+="$char"
-  done
-}
-
 confirm() {
   local prompt="${1:?confirm: missing prompt}"
   local default_answer="${2:-yes}"
@@ -53,7 +42,7 @@ confirm() {
     _confirm_discard_input
 
     builtin print -n -r -- "${fg_bold[yellow]}$prompt $suffix$reset_color "
-    _confirm_read_line || {
+    { builtin read -r REPLY < /dev/tty } 2>/dev/null || {
       builtin print ""
       error "confirm: no terminal available"
       return 1

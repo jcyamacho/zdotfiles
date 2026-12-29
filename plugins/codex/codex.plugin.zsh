@@ -27,6 +27,8 @@ fi
 
 if [[ -d "$HOMEBREW_PREFIX/Caskroom/codex" ]]; then
   alias cdx="codex"
+  alias cdx-config="codex-config"
+  alias cdx-commit="codex-commit"
 
   codex-config() {
     edit "$CODEX_HOME"

@@ -1,16 +1,5 @@
 # ghostty (terminal emulator): https://ghostty.org/
 typeset -g _ghostty_config_dir="$HOME/.config/ghostty"
-
-_ghostty_update_themes() {
-  local themes_url="https://raw.githubusercontent.com/catppuccin/ghostty/refs/heads/main/themes"
-
-  command mkdir -p -- "$_ghostty_config_dir/themes" || return
-  # Without --fail-early, curl returns only the last URL's status.
-  command curl --proto '=https' --tlsv1.2 -fsSL --fail-early \
-    --output-dir "$_ghostty_config_dir/themes" --remote-name-all \
-    "$themes_url/catppuccin-"{mocha,macchiato,latte,frappe}.conf
-}
-
 typeset -g _ghostty_macos_config_dir="$HOME/Library/Application Support/com.mitchellh.ghostty"
 
 # Ghostty reads config and config.ghostty from both directories.
@@ -31,25 +20,12 @@ _ghostty_copy_config() {
   command rm -f -- "$_ghostty_macos_config_dir/"{config,config.ghostty}
 }
 
-_ghostty_restore_config() {
-  _ghostty_update_themes || warn "Some themes could not be downloaded"
-  _ghostty_copy_config
-}
-
 if [[ -d "$HOMEBREW_PREFIX/Caskroom/ghostty" ]]; then
-  alias ghostty-restore-config="_ghostty_restore_config"
+  alias ghostty-restore-config="_ghostty_copy_config"
 
   ghostty-config() {
     edit "$_ghostty_config_dir/config"
   }
-
-  ghostty-update-themes() {
-    info "Updating ghostty themes..."
-    _ghostty_update_themes
-  }
-
-  # No _update_ pattern needed: theme updates don't affect shell state, no reload required
-  updates+=(ghostty-update-themes)
 
   uninstall-ghostty() {
     info "Uninstalling ghostty..."
@@ -66,7 +42,6 @@ else
     info "Installing ghostty..."
     command brew install --no-ask --cask --adopt font-monaspace || return
     command brew install --no-ask --cask --adopt ghostty || return
-    _ghostty_update_themes || warn "Some themes could not be downloaded"
     _ghostty_has_config || _ghostty_copy_config
     reload
   }
