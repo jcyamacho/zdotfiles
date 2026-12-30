@@ -4,7 +4,8 @@ if exists nub; then
   uninstall-nub() {
     info "Uninstalling Nub..."
     command brew uninstall nub || return
-    command rm -rf -- "$HOME/.cache/nub"
+    command rm -rf -- "${XDG_CACHE_HOME:-$HOME/.cache}/nub" \
+      "${XDG_DATA_HOME:-$HOME/.local/share}/nub/store"
     reload
   }
 else

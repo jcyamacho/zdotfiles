@@ -55,8 +55,8 @@ gwt-rm myrepo.feature-login
 1. **Local branch:** creates a worktree for it.
 2. **Branch on `origin`:** fetches it, and `git worktree add` creates a local
    branch that tracks `origin/<branch>`. In a single-branch clone, such as one
-   made with `--depth`, it first adds the branch to the clone's fetch list with
-   `git remote set-branches --add`.
+   made with `--depth`, this fails until you run
+   `git remote set-branches origin '*'` once in that clone.
 3. **Neither:** creates a new branch from `[base-ref]`. Without a base ref, it
    fetches origin's default branch and starts from that. The new branch has
    no upstream, even when it starts from `origin/<default>`.

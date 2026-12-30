@@ -155,21 +155,6 @@ _gwt_run_setup_hooks() {
   )
 }
 
-# Succeeds when origin has the branch and origin/<branch> is up to date.
-# Single-branch clones, including --depth ones, fetch only their configured
-# branches, and `git worktree add --track` refuses any other branch, so it is
-# added to that list.
-_gwt_fetch_remote_branch() {
-  local branch_name="${1:?_gwt_fetch_remote_branch: missing branch name}"
-
-  command git fetch origin "$branch_name" 2>/dev/null || return
-  command git show-ref --verify --quiet "refs/remotes/origin/$branch_name" && return
-
-  command git remote set-branches --add origin "$branch_name" || return
-  command git fetch origin "$branch_name" 2>/dev/null || return
-  command git show-ref --verify --quiet "refs/remotes/origin/$branch_name"
-}
-
 gwt() {
   local branch_name="${1:?Usage: gwt <branch-name> [base-ref]}"
   local base_ref="${2:-}"
@@ -193,7 +178,8 @@ gwt() {
     info "Creating worktree at '$worktree_path' for local branch '$branch_name'..."
     command git worktree add "$worktree_path" "$branch_name" || return 1
 
-  elif _gwt_fetch_remote_branch "$branch_name"; then
+  # The full ref keeps a tag with the same name from matching.
+  elif command git fetch origin "refs/heads/$branch_name" 2>/dev/null; then
     # Remote branch exists -- worktree will create a local tracking branch
     [[ -n "$base_ref" ]] && warn "Ignoring base ref '$base_ref': remote branch '$branch_name' already exists."
     info "Creating worktree at '$worktree_path' for remote branch '$branch_name'..."
