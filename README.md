@@ -115,6 +115,8 @@ every missing one.
 
 - `install-atuin`: [Atuin](https://atuin.sh/) synced, searchable history
 - `install-carapace`: [Carapace](https://carapace.sh/) multi-shell completions
+- `install-fonts`: Monaspace, Hack Nerd Font, and JetBrains Mono and Fira Code
+  with their Nerd Font variants, as Homebrew casks
 - `install-fzf`: [fzf](https://junegunn.github.io/fzf/) fuzzy finder, which
   also enables `fzf-tab`
 - `install-yazi`: [yazi](https://yazi-rs.github.io/) terminal file manager;
@@ -182,8 +184,6 @@ every missing one.
 - `install-fabric`: [Fabric](https://github.com/danielmiessler/fabric) AI
   prompt framework
 - `install-flutter`: [Flutter](https://flutter.dev/) SDK
-- `install-fonts`: Monaspace, Hack Nerd Font, and JetBrains Mono and Fira Code
-  with their Nerd Font variants, as Homebrew casks
 - `install-gh`: [GitHub CLI](https://github.com/cli/cli), plus gist sync helpers
   ([github-cli plugin](plugins/github-cli/README.md))
 - `install-ghostty`: [Ghostty](https://ghostty.org/) terminal with its config

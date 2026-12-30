@@ -175,11 +175,10 @@ fi
 # Keep this list in sync with the Recommended section in README.md.
 install-recommended() {
   local -a installers=()
-  (( $+functions[install-fzf] )) && installers+=(install-fzf)
-  (( $+functions[install-zoxide] )) && installers+=(install-zoxide)
-  (( $+functions[install-atuin] )) && installers+=(install-atuin)
-  (( $+functions[install-carapace] )) && installers+=(install-carapace)
-  (( $+functions[install-yazi] )) && installers+=(install-yazi)
+  local tool
+  for tool in fzf zoxide atuin carapace yazi fonts; do
+    (( $+functions[install-$tool] )) && installers+=("install-$tool")
+  done
 
   if (( $#installers == 0 )); then
     info "All recommended tools are already installed"
