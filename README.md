@@ -231,7 +231,8 @@ every missing one.
 - `install-rust`: [Rust](https://www.rust-lang.org/) toolchain through rustup
 - `install-soto`: [soto](https://github.com/jcyamacho/soto) Git worktree
   workspaces, with its shell function so `soto create` and `soto switch`
-  change directory
+  change directory, and the aliases `sc` (`soto create`), `srm`
+  (`soto remove`), and `sw` (`soto switch`)
 - `install-t3-code`: [T3 Code](https://t3.codes/) desktop app for running
   coding agents such as Claude Code and Codex. If you installed it from the
   website, run `install-t3-code` once so Homebrew adopts that copy. The

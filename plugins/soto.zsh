@@ -3,6 +3,10 @@
 if exists soto; then
   source-cached-output soto shell init zsh
 
+  alias sc="soto create"
+  alias srm="soto remove"
+  alias sw="soto switch"
+
   uninstall-soto() {
     local config_dir="${SOTO_CONFIG_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/soto}"
 
